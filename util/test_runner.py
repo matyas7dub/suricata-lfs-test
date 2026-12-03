@@ -110,11 +110,15 @@ class TrexTestRun(TestRun):
         if heatup:
             sleep(heatup)
 
+            start = time();
             # TRex is polled twice and averaged, to compensate the slight
             # difference in time between Suricata and TRex stat sampling
             trex_stats_before = self.trex_client.stats()
+            logger.info("trex read after %fs", time() - start)
             suri_stats = self.suri_daemon.stats()
+            logger.info("suri read after %fs", time() - start)
             trex_stats_after = self.trex_client.stats()
+            logger.info("trex read after %fs", time() - start)
 
             run_info.suricata_rx_packets_at_start = suri_stats.get("decoder", {})[
                 "pkts"
